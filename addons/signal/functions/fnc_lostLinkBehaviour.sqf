@@ -7,10 +7,13 @@ params ["_uav", "_behaviour"];
 
 if (_behaviour == 0) exitWith {};
 
-private _group = group driver _uav;
+private _group = group _uav;
 if (isNull _group) exitWith {};
 
 _uav setVariable [QEGVAR(isr,landing), nil, true];
+
+// Release any unit order (an older doStop or doMove) so the crew follows the group's waypoints again
+{ _x doFollow leader _group } forEach units _group;
 
 while {waypoints _group isNotEqualTo []} do {
     deleteWaypoint ((waypoints _group) select 0);
@@ -20,14 +23,16 @@ private _isAir = _uav isKindOf "Air";
 private _isHeli = _uav isKindOf "Helicopter";
 
 private _fnc_hold = {
+    // A waypoint where it is rather than doStop, so later waypoints from the terminal or the menu are still followed
+    // Planes circle, helicopters hover and ground vehicles stop at the end of it
+    private _wp = _group addWaypoint [ASLToAGL getPosASL _uav, -1];
     if (_isAir && {!_isHeli}) then {
-        private _wp = _group addWaypoint [ASLToAGL getPosASL _uav, 0];
         _wp setWaypointType "LOITER";
         _wp setWaypointLoiterRadius 600;
-        _group setCurrentWaypoint _wp;
     } else {
-        doStop (driver _uav);
+        _wp setWaypointType "MOVE";
     };
+    _group setCurrentWaypoint _wp;
 };
 
 switch (_behaviour) do {

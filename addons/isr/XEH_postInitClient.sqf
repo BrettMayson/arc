@@ -30,6 +30,22 @@ GVAR(cameraChangedEH) = ["cameraView", {
     };
 }, true] call CBA_fnc_addPlayerEventHandler;
 
+// Any UAV the player connects to joins their swarm
+["ACE_controlledUAV", {
+    params ["_uav"];
+    if (!isNull _uav) then {
+        [_uav] call FUNC(swarm_claim);
+    };
+}] call CBA_fnc_addEventHandler;
+
+// So does any UAV they deploy from a case or fire from a launcher
+[QAVAR(uavDeployed), {
+    params ["_uav", "_unit"];
+    if (_unit isEqualTo ace_player) then {
+        [_uav] call FUNC(swarm_claim);
+    };
+}] call CBA_fnc_addEventHandler;
+
 [{!isNull ((findDisplay 12) displayCtrl 51)}, {
     ((findDisplay 12) displayCtrl 51) ctrlAddEventHandler ["Draw", { _this call FUNC(drawMap) }];
 }] call CBA_fnc_waitUntilAndExecute;

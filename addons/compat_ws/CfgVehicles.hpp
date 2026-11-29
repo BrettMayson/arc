@@ -75,6 +75,9 @@ class CfgVehicles {
 
     // IED UAV
     class UAV_02_IED_Base_lxWS: UAV_02_Base_lxWS {
+        // Hovers over the target and drops one of its pylon munitions
+        AVAR(attack) = "drop";
+        AVAR(dropHeight) = 20;
         AVAR(mode) = "LOS";
         AVAR(power)[] = { 100, 200, 300, 400, 600, 800, 1200, 1800 };
         AVAR(defaultPower) = 100;

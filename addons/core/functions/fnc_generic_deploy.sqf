@@ -63,6 +63,8 @@ if (_time > 3) then {
 
         [_unit, "PutDown"] call ace_common_fnc_doGesture;
         _unit connectTerminalToUAV _uav;
+        // Local to the unit that deployed it, the ISR addon adds it to their swarm
+        [QAVAR(uavDeployed), [_uav, _unit]] call CBA_fnc_localEvent;
 
         private _deployed = getText (configFile >> _configParent >> _case >> QAVAR(deployed));
         if (_deployed != "") then {

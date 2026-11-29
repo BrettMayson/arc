@@ -1,16 +1,19 @@
 #include "..\script_component.hpp"
 
 // Draws where the UAV's autopilot is heading: the remaining waypoints, loiter circles and landing points
+// Swarm UAVs are drawn in their own color, with their name on each label
 
-params ["_vehicle"];
+params ["_vehicle", ["_color", [0.3, 0.8, 1, 0.9]], ["_prefix", ""]];
 
 if (!GVAR(showWaypoints) || {!GVAR(isUAV)}) exitWith {};
 
-private _group = group driver _vehicle;
+private _group = group _vehicle;
 if (isNull _group) exitWith {};
 
-#define WP_COLOR [0.3, 0.8, 1, 0.9]
-#define WP_LINE_COLOR [0.3, 0.8, 1, 0.5]
+#define WP_COLOR _color
+#define WP_LINE_COLOR _lineColor
+private _lineColor = +_color;
+_lineColor set [3, (_color select 3) * 0.55];
 #define LOITER_SEGMENTS 24
 
 private _fnc_icon = {
@@ -74,7 +77,7 @@ for "_i" from _current to (count _waypoints - 1) do {
         };
     };
 
-    private _text = format ["%1 %2 %3 %4M", _number, _label, [_vehicle distance2D _pos] call FUNC(fmt_distance), round _height];
+    private _text = format ["%1%2 %3 %4 %5M", _prefix, _number, _label, [_vehicle distance2D _pos] call FUNC(fmt_distance), round _height];
     [_pos, [["mil_circle", "mil_end"] select _landing] call _fnc_icon, _text] call _fnc_marker;
 
     // Landing waypoints come down to the ground at the end
@@ -91,6 +94,6 @@ if (_landing isNotEqualTo [] && {!isTouchingGround _vehicle}) then {
     if (_number == 0) then {
         drawLine3D [_from, _pos, WP_LINE_COLOR];
     };
-    private _text = format ["%1 %2", LLSTRING(Waypoint_Land), [_vehicle distance2D _pos] call FUNC(fmt_distance)];
+    private _text = format ["%1%2 %3", _prefix, LLSTRING(Waypoint_Land), [_vehicle distance2D _pos] call FUNC(fmt_distance)];
     [_pos, ["mil_end"] call _fnc_icon, _text] call _fnc_marker;
 };

@@ -58,4 +58,5 @@ if (GVAR(spi) isNotEqualTo []) then {
 
 [_vehicle] call FUNC(pfh_markers);
 [_vehicle] call FUNC(pfh_waypoints);
+[_vehicle] call FUNC(pfh_swarm);
 [_vehicle] call FUNC(pfh_targets);

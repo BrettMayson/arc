@@ -14,6 +14,8 @@ class CfgVehicles {
         AVAR(defaultPower) = 100;
         AVAR(freq)[] = { 2400, 5800 };
         AVAR(defaultFreq) = 2400;
+        // Flies into the target, its payload goes off when it is destroyed
+        AVAR(attack) = "kamikaze";
         class ACE_Actions: ACE_Actions {
             class ACE_MainActions: ACE_MainActions {
                 class AVAR(grab) {
@@ -28,6 +30,7 @@ class CfgVehicles {
 
     class UAV_RC40_Base_Sensor_RF: UAV_RC40_Base_RF {
         AVAR(magazine) = "1Rnd_RC40_shell_RF";
+        AVAR(attack) = "none";
     };
     class UAV_RC40_Base_HE_RF: UAV_RC40_Base_RF {
         AVAR(magazine) = "1Rnd_RC40_HE_shell_RF";

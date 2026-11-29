@@ -14,8 +14,18 @@ GVAR(mapUavs) = [];
 GVAR(mapUavsExpiry) = 0;
 GVAR(menuTargetPerPage) = 9;
 
+GVAR(swarmCounter) = 0;
+GVAR(swarmClasses) = createHashMap;
+GVAR(swarmFeedback) = ["", 0];
+GVAR(swarmLinkCache) = createHashMap;
+
 // Autopilot orders from the ISR menu
 [QGVAR(command), { _this call FUNC(command) }] call CBA_fnc_addEventHandler;
+[QGVAR(waypoint), {
+    if (local group (_this select 0)) then {
+        _this call FUNC(waypoint);
+    };
+}] call CBA_fnc_addEventHandler;
 
 [
     QGVAR(shareSPI),

@@ -42,7 +42,7 @@ if (isServer) then {
 
 [QGVAR(lostLink), {
     params ["_uav"];
-    private _group = group driver _uav;
+    private _group = group _uav;
     if (isNull _group || {!local _group}) exitWith {};
     [_uav, GVAR(lostLinkBehaviour)] call FUNC(lostLinkBehaviour);
 }] call CBA_fnc_addEventHandler;

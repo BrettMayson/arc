@@ -16,6 +16,17 @@ class CfgVehicles {
         AVAR(freq)[] = { 2400, 5800 };
         AVAR(defaultFreq) = 2400;
         AVAR(noBattery) = 1;
+        // Single use, sent at targets one at a time from the swarm menu
+        AVAR(swarm) = 1;
+    };
+    // The HE payload goes off when the drone is destroyed
+    class GX_DRONE40_UAV_HE_BASE: GX_DRONE40_UAV_BASE {
+        AVAR(attack) = "kamikaze";
+    };
+    // Smoke is dropped from above
+    class GX_DRONE40_UAV_SMOKE_BASE: GX_DRONE40_UAV_BASE {
+        AVAR(attack) = "drop";
+        AVAR(attackRelease) = "[_this, 'Drop', ''] spawn GX_fnc_drone_payload";
     };
     class GX_MQ8B_UAV_BASE: Helicopter_Base_F {
         AVAR(mode) = "SAT";

@@ -3,6 +3,8 @@
 // Recalculates the noise floor at each receiver for each frequency.
 // Other UAVs transmitting on the same frequency and jammers covering it raise the noise floor.
 // _exclude are the UAVs that are part of the link itself.
+// The player's own UAVs never count: their terminal schedules their transmissions so they don't jam each other,
+// otherwise a swarm on one channel would drown out its own links.
 
 params ["_receivers", "_freqs", ["_exclude", []]];
 
@@ -12,7 +14,13 @@ if (!GVAR(interference)) exitWith {};
 // [object, min frequency, max frequency, power (mW)]
 private _sources = [];
 {
-    if (alive _x && {isEngineOn _x} && {!(_x in _exclude)} && {getText (configOf _x >> QAVAR(mode)) != "SAT"}) then {
+    if (
+        alive _x
+        && {isEngineOn _x}
+        && {!(_x in _exclude)}
+        && {(_x getVariable [QEGVAR(isr,owner), objNull]) isNotEqualTo ace_player}
+        && {getText (configOf _x >> QAVAR(mode)) != "SAT"}
+    ) then {
         private _freq = _x getVariable [QAVAR(freq), -1];
         if (_freq > 0) then {
             _sources pushBack [_x, _freq, _freq, _x getVariable [QAVAR(power), DEFAULT_POWER]];

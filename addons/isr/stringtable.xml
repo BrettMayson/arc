@@ -235,6 +235,12 @@
         <Key ID="STR_ARC_ISR_Menu_Configuration_Waypoints">
             <English>WAYPOINTS</English>
         </Key>
+        <Key ID="STR_ARC_ISR_Menu_Dispatch">
+            <English>DISPATCH</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Drones">
+            <English>DRONES</English>
+        </Key>
         <Key ID="STR_ARC_ISR_Menu_Flight">
             <English>FLIGHT</English>
         </Key>
@@ -301,6 +307,27 @@
         <Key ID="STR_ARC_ISR_Menu_Power_Relay">
             <English>RELAY MODE</English>
         </Key>
+        <Key ID="STR_ARC_ISR_Menu_Swarm">
+            <English>SWARM</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Swarm_Attack">
+            <English>ATTACK</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Swarm_NoTarget">
+            <English>NO TARGET</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Swarm_None">
+            <English>NO DRONES</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Swarm_NoneAvailable">
+            <English>NONE READY</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Swarm_Sent">
+            <English>SENT %1</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Swarm_SentAll">
+            <English>SENT %1/%2</English>
+        </Key>
         <Key ID="STR_ARC_ISR_Range">
             <English>RNG</English>
         </Key>
@@ -348,6 +375,15 @@
         </Key>
         <Key ID="STR_ARC_ISR_ShareSPI_Terminal">
             <English>UAV Terminal Holders</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Swarm_NoLink">
+            <English>NL</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Target">
+            <English>TARGET</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Waypoint_Attack">
+            <English>ATTACK</English>
         </Key>
         <Key ID="STR_ARC_ISR_Waypoint_Land">
             <English>LAND</English>

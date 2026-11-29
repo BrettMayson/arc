@@ -5,7 +5,7 @@
 
 params ["_uav", "_command", ["_arg", []]];
 
-private _group = group driver _uav;
+private _group = group _uav;
 if (isNull _group) exitWith {};
 
 if (_command == "altitude") exitWith {
@@ -14,38 +14,30 @@ if (_command == "altitude") exitWith {
     };
 };
 
-if (!local _group) exitWith {};
+if (_command == "attack") exitWith {
+    if (local _uav) then {
+        [_uav, _arg] call FUNC(attack);
+    };
+};
 
-// Any new order replaces a pending landing
-_uav setVariable [QGVAR(landing), nil, true];
+if (!local _group) exitWith {};
 
 private _isAir = _uav isKindOf "Air";
 private _isHeli = _uav isKindOf "Helicopter";
 
-private _fnc_clear = {
-    while {waypoints _group isNotEqualTo []} do {
-        deleteWaypoint ((waypoints _group) select 0);
-    };
+// A new movement order replaces a pending landing or attack
+if (_command in ["move", "loiter", "hold", "home", "land"]) then {
+    _uav setVariable [QGVAR(landing), nil, true];
+    _uav setVariable [QGVAR(attack), nil, true];
 };
 
 switch (_command) do {
     case "move": {
-        call _fnc_clear;
-        private _wp = _group addWaypoint [ASLToAGL _arg, 0];
-        _wp setWaypointType "MOVE";
-        _group setCurrentWaypoint _wp;
+        [_uav, "MOVE", _arg] call FUNC(waypoint);
     };
     case "loiter": {
         _arg params ["_pos", ["_radius", 600]];
-        call _fnc_clear;
-        private _wp = _group addWaypoint [ASLToAGL _pos, 0];
-        if (_isAir) then {
-            _wp setWaypointType "LOITER";
-            _wp setWaypointLoiterRadius _radius;
-        } else {
-            _wp setWaypointType "MOVE";
-        };
-        _group setCurrentWaypoint _wp;
+        [_uav, ["MOVE", "LOITER"] select _isAir, _pos, _radius] call FUNC(waypoint);
     };
     case "radius": {
         private _wp = [_group, currentWaypoint _group];
@@ -57,14 +49,14 @@ switch (_command) do {
         _group setSpeedMode _arg;
     };
     case "hold": {
-        [_uav, 1] call EFUNC(signal,lostLinkBehaviour);
+        [_uav, "HOLD"] call FUNC(waypoint);
     };
     case "home": {
         [_uav, 2] call EFUNC(signal,lostLinkBehaviour);
     };
     case "land": {
         if (_isHeli) then {
-            call _fnc_clear;
+            [_uav, "CLEAR"] call FUNC(waypoint);
             _uav land "LAND";
             _uav setVariable [QGVAR(landing), getPosASL _uav, true];
         };

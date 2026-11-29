@@ -83,6 +83,8 @@ private _sideUAV = getArray (configOf _projectile >> "lxrf_droneVehicle");
     _uav setVectorDirAndUp [_pDir, _pUp];
     _uav setVelocity _pVel;
     _unit connectTerminalToUAV _uav;
+    // Local to the shooter, the ISR addon adds it to their swarm
+    [QAVAR(uavDeployed), [_uav, _unit]] call CBA_fnc_localEvent;
 
     _uav setFuel (_fuel / 100);
 

@@ -4,9 +4,11 @@ params ["_command", "_arg", ["_state", []]];
 
 private _fnc_draw = {
     params ["", "_label"];
+    private _feedback = ["", GVAR(swarmFeedback) select 0] select (time < GVAR(swarmFeedback) select 1);
     private _menu = [
-        _label,
-        LLSTRING(Menu_Configuration_Targets_LockCamera)
+        [_label select [0, 13], _feedback],
+        LLSTRING(Menu_Configuration_Targets_LockCamera),
+        ["", LLSTRING(Menu_Dispatch)] select (GVAR(isUAV) && {(call FUNC(swarm_drones)) isNotEqualTo []})
     ];
     [_menu] call FUNC(menu_draw);
 };
@@ -27,6 +29,10 @@ switch (_command) do {
                 GVAR(vehicle) setPilotCameraTarget (_state select 0);
                 GVAR(vehicle) enableDirectionStabilization [true, [0]];
                 GVAR(vehicle) lockCameraTo [_state select 0, [0]];
+            };
+            case 2: {
+                if (!GVAR(isUAV) || {(call FUNC(swarm_drones)) isEqualTo []}) exitWith {};
+                ["open", _state select 0] call FUNC(menu_dispatch);
             };
         };
     };

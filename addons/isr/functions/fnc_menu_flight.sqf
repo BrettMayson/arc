@@ -1,8 +1,9 @@
 #include "..\script_component.hpp"
 
-// Autopilot orders for the gunner, while nobody is connected to the driver seat
+// Autopilot orders for the gunner while nobody is connected to the driver seat,
+// or for another of the player's UAVs picked from the drones menu
 
-params ["_command", "_arg"];
+params ["_command", "_arg", ["_state", []]];
 
 #define ALTITUDE_STEP 50
 #define ALTITUDE_MIN 50
@@ -10,7 +11,11 @@ params ["_command", "_arg"];
 #define LOITER_RADII [200, 400, 600, 1000, 1500]
 #define SPEED_MODES ["LIMITED", "NORMAL", "FULL"]
 
-private _uav = GVAR(vehicle);
+if (_command == "open") then {
+    _state = [_state param [0, GVAR(vehicle)]];
+};
+private _uav = _state select 0;
+private _remote = _uav isNotEqualTo GVAR(vehicle);
 private _isAir = _uav isKindOf "Air";
 private _isHeli = _uav isKindOf "Helicopter";
 
@@ -27,7 +32,7 @@ private _fnc_speed = {
 private _fnc_draw = {
     private _speedNames = [LLSTRING(Menu_Flight_Speed_Limited), LLSTRING(Menu_Flight_Speed_Normal), LLSTRING(Menu_Flight_Speed_Full)];
     private _menu = [
-        LLSTRING(Menu_Flight),
+        [LLSTRING(Menu_Flight), ["", [_uav] call FUNC(swarm_name)] select _remote],
         LLSTRING(Menu_Flight_Move),
         LLSTRING(Menu_Camera_Loiter),
         [["", ""], [LLSTRING(Menu_Flight_Radius), format ["%1M", call _fnc_radius]]] select _isAir,
@@ -43,7 +48,7 @@ private _fnc_draw = {
 
 switch (_command) do {
     case "open": {
-        GVAR(menuStack) pushBack ["flight", { _this call FUNC(menu_flight) }, []];
+        GVAR(menuStack) pushBack ["flight", { _this call FUNC(menu_flight) }, _state];
         call _fnc_draw;
     };
     case "return": {
@@ -52,6 +57,7 @@ switch (_command) do {
     case "key": {
         // Someone took the driver seat, the autopilot is no longer ours to command
         if !([_uav] call FUNC(canFly)) exitWith {};
+        if (_remote && {!alive _uav || {!([_uav] call FUNC(swarm_link))}}) exitWith {};
         switch (_arg) do {
             case 1: {
                 if (GVAR(spi) isEqualTo []) exitWith {};

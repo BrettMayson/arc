@@ -25,6 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ISR flight menu for the gunner when nobody is flying the UAV: move, loiter, altitude, speed, hold, return home and land
 - Watch a friendly UAV's feed through your own terminal
 - Battery hot swapping and charging in vehicles
+- Swarm: single use attack drones, sent at targets one at a time, and moved, held or recalled together
+- Drones: fly any of your other UAVs from its own flight menu
+- Dispatch: pick which of your UAVs attacks a sensor target
 - ISR menu for the remote designators
 - "Show Sensor Targets" ISR setting
 - Unlock camera option in the ISR camera menu
