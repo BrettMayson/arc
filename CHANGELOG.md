@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-11-29
+
 ### Added
 
 - Realistic signal model: terrain diffraction, ground reflection, foliage, buildings, vehicle hulls and rain
@@ -26,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Watch a friendly UAV's feed through your own terminal
 - Battery hot swapping and charging in vehicles
 - Swarm: single use attack drones, sent at targets one at a time, and moved, held or recalled together
+- Air burst for kamikaze attacks with `arc_burstHeight`, Drone40 HE bursts at 1.5m
+- Press Escape on the no signal screen to stop the search and disconnect
 - Drones: fly any of your other UAVs from its own flight menu
 - Dispatch: pick which of your UAVs attacks a sensor target
 - ISR menu for the remote designators
