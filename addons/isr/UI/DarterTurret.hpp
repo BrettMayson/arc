@@ -150,6 +150,32 @@ class RscOptics_UAV_gunner: RscUnitInfo {
                 w = "16 * (0.01875 * SafezoneH)";
                 text = "";
             };
+
+            // Camera point readout, fixed under the menu
+            class GVAR(SPILine0): GVAR(CA_Alt) {
+                idc = IDC_SPI_LINE_0;
+                onLoad = QUOTE([ARR_2(""spiLine0"",_this#0)] call FUNC(menu_addControl););
+                x = "38 * (0.01875 * SafezoneH)";
+                y = "20.8 * (0.025 * safeZoneH)";
+                w = "16 * (0.01875 * SafezoneH)";
+                text = "";
+            };
+            class GVAR(SPILine1): GVAR(CA_Alt) {
+                idc = IDC_SPI_LINE_1;
+                onLoad = QUOTE([ARR_2(""spiLine1"",_this#0)] call FUNC(menu_addControl););
+                x = "38 * (0.01875 * SafezoneH)";
+                y = "21.6 * (0.025 * safeZoneH)";
+                w = "16 * (0.01875 * SafezoneH)";
+                text = "";
+            };
+            class GVAR(SPILine2): GVAR(CA_Alt) {
+                idc = IDC_SPI_LINE_2;
+                onLoad = QUOTE([ARR_2(""spiLine2"",_this#0)] call FUNC(menu_addControl););
+                x = "38 * (0.01875 * SafezoneH)";
+                y = "22.4 * (0.025 * safeZoneH)";
+                w = "16 * (0.01875 * SafezoneH)";
+                text = "";
+            };
         };
     };
 };

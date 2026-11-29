@@ -4,8 +4,17 @@
         <Key ID="STR_ARC_ISR_Disabled">
             <English>Disabled</English>
         </Key>
+        <Key ID="STR_ARC_ISR_Elevation">
+            <English>ELV</English>
+        </Key>
         <Key ID="STR_ARC_ISR_Enabled">
             <English>Enabled</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Feed_Help">
+            <English>N: Vision Mode   Scroll: Zoom   Esc: Close</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Feed_Watch">
+            <English>Watch UAV Feed</English>
         </Key>
         <Key ID="STR_ARC_ISR_Info_Altitude">
             <English>ALT [%1]:</English>
@@ -51,6 +60,12 @@
             <English>ISR MENU</English>
             <Spanish>MENÚ ISR</Spanish>
             <Russian>ISR МЕНЮ</Russian>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Camera_Loiter">
+            <English>LOITER AT SPI</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Camera_MarkSPI">
+            <English>MARK SPI</English>
         </Key>
         <Key ID="STR_ARC_ISR_Menu_Configuration">
             <English>CONFIGURATION</English>
@@ -193,6 +208,9 @@
             <Spanish>ANT. POT.</Spanish>
             <Russian>ПРЕД ПИТАН</Russian>
         </Key>
+        <Key ID="STR_ARC_ISR_Menu_Configuration_SPI">
+            <English>SPI READOUT</English>
+        </Key>
         <Key ID="STR_ARC_ISR_Menu_Configuration_Speed">
             <English>SPEED</English>
             <Spanish>VELOCIDAD</Spanish>
@@ -214,10 +232,97 @@
             <Spanish>SIGUIENTE PÁGINA</Spanish>
             <Russian>СЛЕД СТРАНИЦ</Russian>
         </Key>
+        <Key ID="STR_ARC_ISR_Menu_Configuration_Waypoints">
+            <English>WAYPOINTS</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Flight">
+            <English>FLIGHT</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Flight_AltitudeDown">
+            <English>ALTITUDE -</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Flight_AltitudeUp">
+            <English>ALTITUDE +</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Flight_Hold">
+            <English>HOLD POSITION</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Flight_Home">
+            <English>RETURN HOME</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Flight_Land">
+            <English>LAND</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Flight_Move">
+            <English>MOVE TO SPI</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Flight_Radius">
+            <English>LOITER RADIUS</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Flight_Speed">
+            <English>SPEED</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Flight_Speed_Full">
+            <English>FULL</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Flight_Speed_Limited">
+            <English>SLOW</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Flight_Speed_Normal">
+            <English>NORMAL</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Laser">
+            <English>LASER CODE</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Laser_Digit">
+            <English>DIGIT %1</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Link">
+            <English>LINK</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Link_NoData">
+            <English>NO DATA</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Link_Noise">
+            <English>NOISE</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Link_RSSI">
+            <English>RSSI</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Link_Route">
+            <English>ROUTE</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Link_SNR">
+            <English>SNR</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Link_Video">
+            <English>VIDEO</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Menu_Power_Relay">
+            <English>RELAY MODE</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Range">
+            <English>RNG</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_SPI">
+            <English>SPI</English>
+        </Key>
         <Key ID="STR_ARC_ISR_Setting_MaxMarkerDistance">
             <English>Max Marker Distance</English>
             <Spanish>Distancia Máx Marcadores</Spanish>
             <Russian>Макс Дистанция Маркера</Russian>
+        </Key>
+        <Key ID="STR_ARC_ISR_Setting_SPIReadout">
+            <English>SPI Readout</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Setting_SPIReadout_Description">
+            <English>Show the grid, range and elevation of the camera point in the ISR view</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Setting_ShareSPI">
+            <English>Share Camera Points</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Setting_ShareSPI_Description">
+            <English>Show friendly UAV camera points on the map</English>
         </Key>
         <Key ID="STR_ARC_ISR_Setting_ShowTargets">
             <English>Show Sensor Targets</English>
@@ -229,8 +334,29 @@
             <Spanish>Mostrar objetivos de sensores y códigos láser de ACE en la vista ISR</Spanish>
             <Russian>Отображать цели сенсоров и лазерные коды ACE в режиме ISR</Russian>
         </Key>
+        <Key ID="STR_ARC_ISR_Setting_ShowWaypoints">
+            <English>Show UAV Waypoints</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Setting_ShowWaypoints_Description">
+            <English>Draw where the UAV's autopilot is heading in the ISR view: waypoints, loiter circles and landing points</English>
+        </Key>
         <Key ID="STR_ARC_ISR_Setting_enableISR">
             <English>Enable ISR Menu</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_ShareSPI_Side">
+            <English>Everyone on the Side</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_ShareSPI_Terminal">
+            <English>UAV Terminal Holders</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Waypoint_Land">
+            <English>LAND</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Waypoint_Loiter">
+            <English>LOITER</English>
+        </Key>
+        <Key ID="STR_ARC_ISR_Waypoint_Move">
+            <English>MOVE</English>
         </Key>
         <Key ID="STR_ARC_ISR_uavOnly">
             <English>UAV Only</English>

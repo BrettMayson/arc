@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 
-// Picks the frequency and power that give the best picture for the current path.
+// Picks the frequency and power that give the best picture over the current routes.
 // Every combination is scored with the same model as the live signal, ranked by:
 //   1. a reliable link (SNR above AUTO_MIN_SNR, after headroom)
 //   2. resolution that holds with headroom, or signal strength when no reliable link is possible
@@ -8,9 +8,12 @@
 //   4. lower power, then lower frequency
 // The current settings only need AUTO_MARGIN_KEEP headroom while others need AUTO_MARGIN_SWITCH,
 // so small changes in the signal don't flip the settings back and forth.
+// Interference is part of the noise floor, so busy and jammed frequencies are avoided.
 // Returns true if the settings were changed.
 
-params ["_uav", "_distance", "_obstruction"];
+params ["_uav", "_routes"];
+
+if (_routes isEqualTo []) exitWith { false };
 
 private _currentFreq = _uav getVariable [QAVAR(freq), DEFAULT_FREQ];
 private _currentPower = _uav getVariable [QAVAR(power), DEFAULT_POWER];
@@ -19,7 +22,7 @@ private _freqLevels = _uav getVariable [QAVAR(freqOptions), DEFAULT_FREQ_OPTIONS
 
 private _fnc_score = {
     params ["_freq", "_power", "_margin"];
-    private _snr = ([_freq, _power, _distance, _obstruction, false] call FUNC(calc)) - NOISE_FLOOR;
+    private _snr = ([_freq, _power, _routes] call FUNC(linkSnr)) select 0;
     private _safeSnr = _snr - _margin;
     if (_safeSnr < AUTO_MIN_SNR) exitWith {
         [0, _safeSnr, 0, -_power, -_freq]

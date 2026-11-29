@@ -40,7 +40,8 @@ private _fnc_draw = {
         [LLSTRING(Menu_Configuration_Power_PrevPower), (_options select 3) call FUNC(fmt_power)],
         [LLSTRING(Menu_Configuration_Power_AutoAdjust), (GVAR(vehicle) getVariable [QAVAR(autoAdjust), false]) call FUNC(fmt_onoff)],
         [LLSTRING(Menu_Configuration_Power_NextFreq), (_options select 0) call FUNC(fmt_frequency)],
-        [LLSTRING(Menu_Configuration_Power_NextPower), (_options select 2) call FUNC(fmt_power)]
+        [LLSTRING(Menu_Configuration_Power_NextPower), (_options select 2) call FUNC(fmt_power)],
+        [LLSTRING(Menu_Power_Relay), [GVAR(vehicle) getVariable [QAVAR(relay), false]] call FUNC(fmt_onoff)]
     ]] call FUNC(menu_draw);
 };
 
@@ -99,6 +100,11 @@ switch (_command) do {
                 GVAR(vehicle) setVariable [QAVAR(power), _prevPower, true];
                 // Manual settings, auto adjust would undo them
                 GVAR(vehicle) setVariable [QAVAR(autoAdjust), false, true];
+                call _fnc_draw;
+            };
+            case 6: {
+                private _relay = GVAR(vehicle) getVariable [QAVAR(relay), false];
+                [GVAR(vehicle), !_relay] call EFUNC(signal,setRelay);
                 call _fnc_draw;
             };
             case 3: {

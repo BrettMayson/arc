@@ -1,17 +1,10 @@
 #include "..\script_component.hpp"
 
-// Received power (dB) for the given settings over a path, see FUNC(collision) for _obstruction
-params ["_f", "_mW", "_distance", "_obstruction", ["_noise", true]];
+// Received power (dBm) over a path from FUNC(path), with extra losses (dB) such as the operator's vehicle
 
-private _Lfs = -27.55 + 20 * log(_f) + 20 * log(_distance max 1);
-private _Ptx = 10 * (log ((_mW)/1000)) + 30;
+params ["_f", "_mW", "_path", ["_extra", 0]];
 
-private _Ltx = 3;
-private _Lrx = 3;
+private _ptx = 10 * log _mW;
+private _rangeBonus = 20 * log GVAR(rangeMultiplier);
 
-private _Lm = _obstruction * FREQ_SCALE(_f);
-if (_noise) then {
-    _Lm = _Lm + ((random 1) - 0.5);
-};
-
-_Ptx - _Ltx - _Lfs - _Lm - _Lrx
+_ptx - ANTENNA_LOSS + _rangeBonus - ([_f, _path] call FUNC(pathLoss)) - _extra

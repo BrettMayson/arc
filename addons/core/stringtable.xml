@@ -21,6 +21,15 @@
             <Spanish>Quitar Batería</Spanish>
             <Russian>Достать Аккумулятор</Russian>
         </Key>
+        <Key ID="STR_ARC_Core_Battery_Swap">
+            <English>Swap Battery</English>
+        </Key>
+        <Key ID="STR_ARC_Core_Setting_ChargeRate">
+            <English>Battery Charge Rate</English>
+        </Key>
+        <Key ID="STR_ARC_Core_Setting_ChargeRate_Description">
+            <English>Percent per minute that spare batteries charge while their carrier is in a vehicle with its engine running. 0 disables charging.</English>
+        </Key>
         <Key ID="STR_ARC_Core_UAV_Arm">
             <English>Arm</English>
             <Spanish>Armar</Spanish>

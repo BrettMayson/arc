@@ -8,6 +8,7 @@ class CfgPatches {
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
             "arc_main",
+            "arc_signal",
             "ace_interaction"
         };
         VERSION_CONFIG;
@@ -15,4 +16,6 @@ class CfgPatches {
 };
 
 #include "CfgEventHandlers.hpp"
+#include "CfgVehicles.hpp"
 #include "RscInGameUI.hpp"
+#include "RscFeed.hpp"

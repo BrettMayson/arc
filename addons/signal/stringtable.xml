@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="ARC">
+    <Package name="Signal">
+        <Key ID="STR_ARC_Signal_Direct">
+            <English>Direct</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_LostLink_Continue">
+            <English>Continue</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_LostLink_Hold">
+            <English>Hold Position</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_LostLink_Land">
+            <English>Land</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_LostLink_Return">
+            <English>Return Home</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_NoSignal">
+            <English>NO SIGNAL</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Relay">
+            <English>Relay</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Searching">
+            <English>SEARCHING</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Setting_AmbientNoise">
+            <English>Ambient RF Noise (dB)</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Setting_AmbientNoise_Description">
+            <English>Raises the noise floor everywhere, as in a busy radio environment. Higher is harder.</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Setting_Enabled">
+            <English>Signal Simulation</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Setting_Enabled_Description">
+            <English>Simulate UAV signal strength. When disabled, UAVs have a perfect link at any range.</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Setting_Interference">
+            <English>Interference</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Setting_Interference_Description">
+            <English>Other UAVs on the same frequency and jammers raise the noise floor</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Setting_LostLink">
+            <English>Lost Link Behaviour</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Setting_LostLinkTimeout">
+            <English>Lost Link Timeout (s)</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Setting_LostLinkTimeout_Description">
+            <English>How long the terminal searches the UAV's channels for a signal before the operator loses control</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Setting_LostLink_Description">
+            <English>What a UAV does when its operator loses the link</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Setting_Range">
+            <English>Range Multiplier</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Setting_Range_Description">
+            <English>Scales the range of every link, higher is easier</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Setting_Weather">
+            <English>Weather Effects</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Setting_Weather_Description">
+            <English>How much rain weakens the signal, especially at higher frequencies and through wet foliage</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Zeus_AnySide">
+            <English>Any Side</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Zeus_BandAll">
+            <English>Everything</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Zeus_BandSat">
+            <English>Satellite</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Zeus_Enabled">
+            <English>Enabled</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Zeus_Jammer">
+            <English>Jammer</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Zeus_JammerBand">
+            <English>Band</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Zeus_JammerPower">
+            <English>Power (W)</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Zeus_NoObject">
+            <English>Place the module on an object</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Zeus_NoUAV">
+            <English>Place the module on a UAV</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Zeus_Recharge">
+            <English>Recharge UAV</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Zeus_Relay">
+            <English>Signal Relay</English>
+        </Key>
+        <Key ID="STR_ARC_Signal_Zeus_RelaySide">
+            <English>Relays For</English>
+        </Key>
+    </Package>
+</Project>

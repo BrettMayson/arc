@@ -57,6 +57,7 @@ if (_time > 3) then {
             _uav = _drone createVehicle _pos;
         };
         _uav setVariable [QAVAR(deployed), true];
+        _uav setVariable [QAVAR(home), getPosASL _unit, true];
         createVehicleCrew _uav;
         [_uav, _count / 100] remoteExec ["setFuel", _uav];
 

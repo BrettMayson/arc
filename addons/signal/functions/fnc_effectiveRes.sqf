@@ -1,29 +1,34 @@
 #include "..\script_component.hpp"
 
-params ["_freq", "_snr"];
+// Video resolution a link can carry. The data rate comes from the channel bandwidth and SNR (Shannon capacity),
+// higher bands have wider channels, and the transmitter has a maximum resolution for its band.
 
-private _steps = [160, 240, 360, 480, 720, 1080];
+params ["_freq", "_snr", ["_bandwidth", -1]];
 
-// SNR → discrete stability bands (with built-in hysteresis via gaps)
-private _tier = switch (true) do {
-    case (_snr < 11): {0};
-    case (_snr < 16): {1};
-    case (_snr < 22): {2};
-    case (_snr < 38): {3};
-    case (_snr < 52): {4};
-    default {5};
+if (_bandwidth < 0) then {
+    // MHz of video channel per band
+    private _table = [[433, 0.25], [915, 1], [1200, 2], [2400, 4], [5800, 8]];
+    private _f = (_freq max 433) min 5800;
+    private _lower = _table select 0;
+    private _upper = _table select -1;
+    {
+        if ((_x select 0) >= _f) exitWith { _upper = _x; };
+        _lower = _x;
+    } forEach _table;
+    _bandwidth = if ((_upper select 0) == (_lower select 0)) then {
+        _lower select 1
+    } else {
+        linearConversion [_lower select 0, _upper select 0, _f, _lower select 1, _upper select 1]
+    };
 };
 
-// frequency cap
-private _maxRes = [_freq] call FUNC(maxRes);
+// Mbps
+private _capacity = _bandwidth * (log (1 + (10 ^ (_snr / 10)) / SNR_GAP) / log 2);
 
-// base resolution from tier
-private _res = _steps select _tier;
+private _res = 160;
+{
+    _x params ["_lines", "_rate"];
+    if (_capacity >= _rate) exitWith { _res = _lines; };
+} forEach [[1080, 5], [720, 2.5], [480, 1.2], [360, 0.7], [240, 0.35]];
 
-// clamp to hardware capability
-_res = _res min _maxRes;
-
-// enforce step size (prevents tiny differences from feeling meaningful)
-_res = round (_res / 50) * 50;
-
-_res
+_res min ([_freq] call FUNC(maxRes))

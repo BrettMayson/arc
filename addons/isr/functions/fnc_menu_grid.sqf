@@ -43,6 +43,12 @@ switch (_command) do {
         _state params ["_length", "_grid"];
         if (_length == 0) exitWith {
             switch (_arg) do {
+                // Cancel before any digits are entered
+                case 0: {
+                    GVAR(menuStack) deleteAt (count GVAR(menuStack) - 1);
+                    private _menu = GVAR(menuStack) select -1;
+                    ["return", ["grid", []], _menu select 2] call (_menu select 1);
+                };
                 case 1: {
                     _state set [0, 6];
                     _state call _fnc_draw;

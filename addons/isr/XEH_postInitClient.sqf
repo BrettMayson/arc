@@ -22,10 +22,14 @@ GVAR(cameraChangedEH) = ["cameraView", {
         GVAR(vehicleFunction) = compile format ["_this call %1", _function];
         [_vehicle, "setup", []] call GVAR(vehicleFunction);
         GVAR(menuStack) = [];
+        // The gunner display can survive leaving the view, wipe whatever menu it still shows
+        [[]] call FUNC(menu_draw);
+        [{ [[]] call FUNC(menu_draw); }] call CBA_fnc_execNextFrame;
         GVAR(menuTargetOpen) = false;
         GVAR(pfh) = [FUNC(pfh)] call CBA_fnc_addPerFrameHandler;
     };
-    if (_new == "INTERNAL") then {
-        uiNamespace setVariable [QGVAR(controls), createHashMap];
-    };
 }, true] call CBA_fnc_addPlayerEventHandler;
+
+[{!isNull ((findDisplay 12) displayCtrl 51)}, {
+    ((findDisplay 12) displayCtrl 51) ctrlAddEventHandler ["Draw", { _this call FUNC(drawMap) }];
+}] call CBA_fnc_waitUntilAndExecute;

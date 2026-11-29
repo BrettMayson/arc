@@ -24,8 +24,8 @@ if ((_vehicle isVehicleSensorEnabled "LaserSensorComponent") isNotEqualTo []) th
 };
 
 private _selectable = if (GVAR(menuTargetOpen)) then {
-    private _startIndex = GVAR(menuTargetPage) * 9;
-    GVAR(currentTargets) select [_startIndex, 9];
+    private _perPage = missionNamespace getVariable [QGVAR(menuTargetPerPage), 9];
+    GVAR(currentTargets) select [GVAR(menuTargetPage) * _perPage, _perPage];
 } else {
     []
 };

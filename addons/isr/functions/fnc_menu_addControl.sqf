@@ -3,6 +3,7 @@
 params ["_id", "_control"];
 
 private _controlsMap = uiNamespace getVariable [QGVAR(controls), createHashMap];
-private _controls = _controlsMap getOrDefault [_id, []];
-_controls pushBack _control;
+// Displays are recreated when the view changes, drop the controls that went with the old ones
+private _controls = (_controlsMap getOrDefault [_id, []]) select {!isNull _x};
+_controls pushBackUnique _control;
 _controlsMap set [_id, _controls];

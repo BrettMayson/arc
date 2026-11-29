@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Realistic signal model: terrain diffraction, ground reflection, foliage, buildings, vehicle hulls and rain
+- Video resolution based on the link's data rate
+- Interference between UAVs on the same frequency
+- Jammers and signal relays, with Zeus Enhanced modules and functions for mission makers
+- Relay mode for UAVs
+- Slow fading, static and dropped frames as the signal weakens, and a black screen when the link is lost
+- Lost link channel search: the terminal steps through the UAV's channels at full power to find it again, then after the timeout the UAV holds position, returns home or lands
+- Satellite links depend on how much sky the operator can see
+- Signal difficulty settings: range, weather, ambient noise, interference
+- ISR link page with received power, SNR, noise and route
+- ISR camera point readout, map marking and sharing on the map
+- ISR loiter at camera point, laser code setting, targets sorted by distance
+- ISR shows the UAV's waypoints, loiter circles and landing points
+- ISR flight menu for the gunner when nobody is flying the UAV: move, loiter, altitude, speed, hold, return home and land
+- Watch a friendly UAV's feed through your own terminal
+- Battery hot swapping and charging in vehicles
 - ISR menu for the remote designators
 - "Show Sensor Targets" ISR setting
 - Unlock camera option in the ISR camera menu

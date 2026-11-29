@@ -11,6 +11,7 @@ class AVAR(removeBattery) {
 class AVAR(insertBattery) {
     displayName = ECSTRING(core,Battery_Insert);
     distance = ACTION_DISTANCE;
+    modifierFunction = QUOTE(call EFUNC(core,generic_insertBatteryModify));
     condition = QUOTE(unitIsUAV _target && {[ARR_2(_player,_target)] call EFUNC(core,generic_insertBatteryCondition)});
     statement = "";
     insertChildren = QUOTE([ARR_2(_player,_target)] call EFUNC(core,generic_insertBatteryInsertChildren));

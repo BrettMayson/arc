@@ -7,7 +7,10 @@ private _fnc_draw = {
         LLSTRING(Menu_Configuration_Camera),
         LLSTRING(Menu_Configuration_Camera_Move),
         LLSTRING(Menu_Configuration_Camera_Lock),
-        LLSTRING(Menu_Configuration_Camera_Unlock)
+        LLSTRING(Menu_Configuration_Camera_Unlock),
+        LLSTRING(Menu_Camera_MarkSPI),
+        ["", LLSTRING(Menu_Camera_Loiter)] select (GVAR(isUAV) && {unitIsUAV GVAR(vehicle)} && {!(GVAR(vehicle) isKindOf "StaticWeapon")}),
+        ["", LLSTRING(Menu_Laser)] select ([GVAR(vehicle)] call FUNC(hasLaser))
     ];
     [_menu] call FUNC(menu_draw);
 };
@@ -43,6 +46,18 @@ switch (_command) do {
             };
             case 3: {
                 GVAR(vehicle) lockCameraTo [objNull, [0]];
+            };
+            case 4: {
+                call FUNC(markSPI);
+            };
+            case 5: {
+                if (GVAR(spi) isEqualTo [] || {!unitIsUAV GVAR(vehicle)} || {GVAR(vehicle) isKindOf "StaticWeapon"}) exitWith {};
+                private _radius = GVAR(vehicle) getVariable [QGVAR(loiterRadius), [600, 200] select (GVAR(vehicle) isKindOf "Helicopter")];
+                [QGVAR(command), [GVAR(vehicle), "loiter", [GVAR(spi), _radius]]] call CBA_fnc_globalEvent;
+            };
+            case 6: {
+                if !([GVAR(vehicle)] call FUNC(hasLaser)) exitWith {};
+                ["open", "camera"] call FUNC(menu_laser);
             };
         };
     };

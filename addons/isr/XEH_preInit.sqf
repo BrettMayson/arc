@@ -6,6 +6,43 @@ GVAR(markerIconCache) = createHashMap;
 GVAR(markerColorCache) = createHashMap;
 
 GVAR(menuStack) = [];
+GVAR(spi) = [];
+GVAR(spiSentAt) = -1e9;
+GVAR(spiMarkers) = 0;
+GVAR(spiMarker) = "";
+GVAR(mapUavs) = [];
+GVAR(mapUavsExpiry) = 0;
+GVAR(menuTargetPerPage) = 9;
+
+// Autopilot orders from the ISR menu
+[QGVAR(command), { _this call FUNC(command) }] call CBA_fnc_addEventHandler;
+
+[
+    QGVAR(shareSPI),
+    "LIST",
+    [LLSTRING(Setting_ShareSPI), LLSTRING(Setting_ShareSPI_Description)],
+    "ARC - ISR",
+    [[0, 1, 2], [LLSTRING(disabled), LLSTRING(ShareSPI_Terminal), LLSTRING(ShareSPI_Side)], 1],
+    1
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(spiReadout),
+    "CHECKBOX",
+    [LLSTRING(Setting_SPIReadout), LLSTRING(Setting_SPIReadout_Description)],
+    "ARC - ISR",
+    true,
+    0
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(showWaypoints),
+    "CHECKBOX",
+    [LLSTRING(Setting_ShowWaypoints), LLSTRING(Setting_ShowWaypoints_Description)],
+    "ARC - ISR",
+    true,
+    0
+] call CBA_fnc_addSetting;
 
 [
     QGVAR(maxMarkerDistance),

@@ -35,3 +35,5 @@ private _fnc_default = {
 [QAVAR(powerOptions), _powerOptions] call _fnc_default;
 [QAVAR(freq), _freq] call _fnc_default;
 [QAVAR(power), _power] call _fnc_default;
+// Where the UAV returns to when it loses its link
+[QAVAR(home), getPosASL _uav] call _fnc_default;
