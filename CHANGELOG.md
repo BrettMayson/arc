@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Auto adjust now evaluates every frequency and power setting and picks the one with the best picture, instead of stepping up and down on signal thresholds
+- Changing frequency or power manually turns auto adjust off
 - "Move to grid" is now released when the camera is moved, "Lock to grid" stays locked
 - Cases go into the vest or uniform when the backpack is full, before being dropped on the ground
 

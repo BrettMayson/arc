@@ -1,9 +1,11 @@
 #include "..\script_component.hpp"
 
-params ["_f", "_start", "_end"];
+// Returns the obstruction loss (dB) between two positions, before frequency scaling.
+// The path doesn't depend on frequency, so it can be traced once and scaled with FREQ_SCALE for any frequency.
+params ["_start", "_end"];
 
-if (!(_start isEqualType []) || {count _start != 3}) exitWith { 999 };
-if (!(_end isEqualType []) || {count _end != 3}) exitWith { 999 };
+if (!(_start isEqualType []) || {count _start != 3}) exitWith { MAX_OBSTRUCTION };
+if (!(_end isEqualType []) || {count _end != 3}) exitWith { MAX_OBSTRUCTION };
 
 private _lossDb = 0;
 private _hits = 0;
@@ -11,11 +13,8 @@ private _hits = 0;
 private _dir = vectorNormalized (_start vectorFromTo _end);
 private _totalDistance = _start distance _end;
 
-// Frequency scaling
-private _frequencyRatio = linearConversion [10, 20000, _f, 0.5, 20, true];
-
-private _terrainLossPerHit = 2.4 * _frequencyRatio;
-private _objectLossPerHit  = 1.2 * _frequencyRatio;
+private _terrainLossPerHit = 2.4;
+private _objectLossPerHit  = 1.2;
 
 while {true} do {
     private _intersects = lineIntersectsSurfaces [
@@ -48,13 +47,12 @@ while {true} do {
     };
 
     if (_pos distance _end < 5) exitWith {};
-    if (_lossDb >= 120) exitWith {};
+    if (_lossDb >= MAX_OBSTRUCTION) exitWith {};
 
     _start = _pos;
 };
 
-// Rain attenuation (frequency scaled, capped)
-private _rainLoss = (linearConversion [100, 3000, _totalDistance, 0, 1, true] * ((rain / 10) * _frequencyRatio));
-_lossDb = _lossDb + _rainLoss;
+// Rain attenuation
+private _rainLoss = linearConversion [100, 3000, _totalDistance, 0, 1, true] * (rain / 10);
 
-_lossDb
+_lossDb + _rainLoss

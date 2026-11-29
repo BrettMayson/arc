@@ -14,14 +14,15 @@ _operatorPos set [2, (_operatorPos select 2) + _terminalHeight];
 private _uavPos = getPosASL _uav;
 _uavPos set [2, (_uavPos select 2) + 0.1]; // Antennas don't rest on the ground
 
-private _rf = [_freq, _power, _uavPos, _operatorPos] call FUNC(calc);
-private _Lb = _rf select 1;
+private _distance = _uavPos distance _operatorPos;
+private _obstruction = [_uavPos, _operatorPos] call FUNC(collision);
 
-private _noiseFloor = -100;
-private _snr = _Lb - _noiseFloor;
+private _Lb = [_freq, _power, _distance, _obstruction] call FUNC(calc);
+private _snr = _Lb - NOISE_FLOOR;
 
 private _signal = 1 min (0 max (_snr / 30));
 
 private _res = [_freq, _snr] call FUNC(effectiveRes);
 
-[_signal, _res]
+// The path is returned so auto adjust can evaluate other settings without tracing it again
+[_signal, _res, _distance, _obstruction]

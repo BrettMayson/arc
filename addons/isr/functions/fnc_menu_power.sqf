@@ -70,6 +70,8 @@ switch (_command) do {
                 private _nextFreq = _options select 0;
                 if (_nextFreq == -1) exitWith {};
                 GVAR(vehicle) setVariable [QAVAR(freq), _nextFreq, true];
+                // Manual settings, auto adjust would undo them
+                GVAR(vehicle) setVariable [QAVAR(autoAdjust), false, true];
                 call _fnc_draw;
             };
             case 1: { // Freq Previous
@@ -77,6 +79,8 @@ switch (_command) do {
                 private _prevFreq = _options select 1;
                 if (_prevFreq == -1) exitWith {};
                 GVAR(vehicle) setVariable [QAVAR(freq), _prevFreq, true];
+                // Manual settings, auto adjust would undo them
+                GVAR(vehicle) setVariable [QAVAR(autoAdjust), false, true];
                 call _fnc_draw;
             };
             case 5: { // Power Next
@@ -84,6 +88,8 @@ switch (_command) do {
                 private _nextPower = _options select 2;
                 if (_nextPower == -1) exitWith {};
                 GVAR(vehicle) setVariable [QAVAR(power), _nextPower, true];
+                // Manual settings, auto adjust would undo them
+                GVAR(vehicle) setVariable [QAVAR(autoAdjust), false, true];
                 call _fnc_draw;
             };
             case 2: { // Power Previous
@@ -91,6 +97,8 @@ switch (_command) do {
                 private _prevPower = _options select 3;
                 if (_prevPower == -1) exitWith {};
                 GVAR(vehicle) setVariable [QAVAR(power), _prevPower, true];
+                // Manual settings, auto adjust would undo them
+                GVAR(vehicle) setVariable [QAVAR(autoAdjust), false, true];
                 call _fnc_draw;
             };
             case 3: {

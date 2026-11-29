@@ -1,45 +1,75 @@
 #include "..\script_component.hpp"
 
-params ["_uav", "_signal"];
+// Picks the frequency and power that give the best picture for the current path.
+// Every combination is scored with the same model as the live signal, ranked by:
+//   1. a reliable link (SNR above AUTO_MIN_SNR, after headroom)
+//   2. resolution that holds with headroom, or signal strength when no reliable link is possible
+//   3. expected resolution, so extra power is used when it actually improves the picture
+//   4. lower power, then lower frequency
+// The current settings only need AUTO_MARGIN_KEEP headroom while others need AUTO_MARGIN_SWITCH,
+// so small changes in the signal don't flip the settings back and forth.
+// Returns true if the settings were changed.
+
+params ["_uav", "_distance", "_obstruction"];
 
 private _currentFreq = _uav getVariable [QAVAR(freq), DEFAULT_FREQ];
 private _currentPower = _uav getVariable [QAVAR(power), DEFAULT_POWER];
 private _powerLevels = _uav getVariable [QAVAR(powerOptions), DEFAULT_POWER_OPTIONS];
 private _freqLevels = _uav getVariable [QAVAR(freqOptions), DEFAULT_FREQ_OPTIONS];
 
-// Index of the value, or of the closest level if the value isn't one of the levels
-private _fnc_levelIndex = {
-    params ["_levels", "_value"];
-    private _index = _levels find _value;
-    if (_index != -1) exitWith {_index};
-    private _distances = _levels apply {abs (_x - _value)};
-    _distances find (selectMin _distances)
+private _fnc_score = {
+    params ["_freq", "_power", "_margin"];
+    private _snr = ([_freq, _power, _distance, _obstruction, false] call FUNC(calc)) - NOISE_FLOOR;
+    private _safeSnr = _snr - _margin;
+    if (_safeSnr < AUTO_MIN_SNR) exitWith {
+        [0, _safeSnr, 0, -_power, -_freq]
+    };
+    [
+        1,
+        [_freq, _safeSnr] call FUNC(effectiveRes),
+        [_freq, _snr] call FUNC(effectiveRes),
+        -_power,
+        -_freq
+    ]
 };
 
-private _powerIndex = [_powerLevels, _currentPower] call _fnc_levelIndex;
-private _freqIndex = [_freqLevels, _currentFreq] call _fnc_levelIndex;
-
-// Signal is very strong — try to reduce power
-if (_signal > 0.8) then {
-    if (_powerIndex > 0) then {
-        private _newPower = _powerLevels select (_powerIndex - 1);
-        _uav setVariable [QAVAR(power), _newPower, true];
-    };
-    if (_freqIndex < (count _freqLevels) - 1) then {
-        private _newFreq = _freqLevels select (_freqIndex + 1);
-        _uav setVariable [QAVAR(freq), _newFreq, true];
-    };
+// Compares scores element by element
+private _fnc_isBetter = {
+    params ["_score", "_other"];
+    private _better = false;
+    {
+        private _otherValue = _other select _forEachIndex;
+        if (_x != _otherValue) exitWith {
+            _better = _x > _otherValue;
+        };
+    } forEach _score;
+    _better
 };
 
-// Signal is weak — increase power
-if (_signal <= 0.50) then {
-    if (_powerIndex < (count _powerLevels) - 1) exitWith {
-        private _newPower = _powerLevels select (_powerIndex + 1);
-        _uav setVariable [QAVAR(power), _newPower, true];
-    };
-    // No more power levels, drop frequency if possible
-    if (_freqIndex > 0) exitWith {
-        private _newFreq = _freqLevels select (_freqIndex - 1);
-        _uav setVariable [QAVAR(freq), _newFreq, true];
-    };
+private _bestFreq = _currentFreq;
+private _bestPower = _currentPower;
+private _bestScore = [_currentFreq, _currentPower, AUTO_MARGIN_KEEP] call _fnc_score;
+
+{
+    private _freq = _x;
+    {
+        private _score = [_freq, _x, AUTO_MARGIN_SWITCH] call _fnc_score;
+        if ([_score, _bestScore] call _fnc_isBetter) then {
+            _bestFreq = _freq;
+            _bestPower = _x;
+            _bestScore = _score;
+        };
+    } forEach _powerLevels;
+} forEach _freqLevels;
+
+private _changed = false;
+if (_bestFreq != _currentFreq) then {
+    _uav setVariable [QAVAR(freq), _bestFreq, true];
+    _changed = true;
 };
+if (_bestPower != _currentPower) then {
+    _uav setVariable [QAVAR(power), _bestPower, true];
+    _changed = true;
+};
+
+_changed

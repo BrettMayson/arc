@@ -18,14 +18,25 @@ if (isNull _uav) exitWith {
     ]
 } else {
     [_uav, ace_player] call FUNC(signal)
-}) params ["_signal", "_maxRes"];
+}) params ["_signal", "_maxRes", ["_distance", 0], ["_obstruction", 0]];
 
 GVAR(ppResolution) ppEffectAdjust [_maxRes];
 GVAR(ppResolution) ppEffectCommit 0.15;
 GVAR(ppResolution) ppEffectEnable true;
 AVAR(currentSignal) = _signal;
-if (_signal == 0) then {
-    // Try the lowest frequency before losing the connection
+
+private _autoAdjust = AVAR(mode) == "LOS" && {_uav getVariable [QAVAR(autoAdjust), false]};
+
+if (_signal == 0) exitWith {
+    // Auto adjust gets a chance to recover the link, if nothing is better the link is lost
+    if (_autoAdjust) exitWith {
+        if ([_uav, _distance, _obstruction] call FUNC(adjust)) then {
+            GVAR(nextSignalAdjust) = time + AUTO_ADJUST_INTERVAL;
+        } else {
+            ace_player remoteControl objNull;
+        };
+    };
+    // Manual settings, try the lowest frequency before losing the link
     private _lowestFreq = selectMin (_uav getVariable [QAVAR(freqOptions), DEFAULT_FREQ_OPTIONS]);
     private _currentFreq = _uav getVariable [QAVAR(freq), DEFAULT_FREQ];
     if (AVAR(mode) == "LOS" && {_currentFreq != _lowestFreq}) then {
@@ -35,7 +46,7 @@ if (_signal == 0) then {
     };
 };
 
-if (AVAR(mode) == "LOS" && {_uav getVariable [QAVAR(autoAdjust), false]} && {GVAR(nextSignalAdjust) < time}) then {
-    GVAR(nextSignalAdjust) = time + 3;
-    [_uav, _signal] call FUNC(adjust);
+if (_autoAdjust && {GVAR(nextSignalAdjust) < time}) then {
+    GVAR(nextSignalAdjust) = time + AUTO_ADJUST_INTERVAL;
+    [_uav, _distance, _obstruction] call FUNC(adjust);
 };
