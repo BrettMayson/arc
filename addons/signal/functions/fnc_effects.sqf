@@ -14,8 +14,8 @@ if (_lost) then {
     GVAR(ppColor) ppEffectAdjust CC_LOST;
     if (!GVAR(lostShown) || {GVAR(lostStatus) != _status}) then {
         QGVAR(lost) cutText [format [
-            "<t size='2' color='#ff4040' font='EtelkaMonospacePro'>%1</t><br/><t size='1' color='#c0c0c0' font='EtelkaMonospacePro'>%2</t>",
-            LLSTRING(NoSignal), _status
+            "<t size='2' color='#ff4040' font='EtelkaMonospacePro'>%1</t><br/><t size='1' color='#c0c0c0' font='EtelkaMonospacePro'>%2</t><br/><br/><t size='0.8' color='#808080' font='EtelkaMonospacePro'>%3</t>",
+            LLSTRING(NoSignal), _status, LLSTRING(EscDisconnect)
         ], "BLACK FADED", 0, true, true];
         GVAR(lostShown) = true;
         GVAR(lostStatus) = _status;

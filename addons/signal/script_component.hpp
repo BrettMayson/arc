@@ -2,6 +2,7 @@
 
 #include "..\main\script_mod.hpp"
 #include "..\main\script_macros.hpp"
+#include "\a3\ui_f\hpp\defineDIKCodes.inc"
 
 // Receiver noise floor (dBm) before ambient noise and interference
 #define NOISE_FLOOR -100

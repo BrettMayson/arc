@@ -4,6 +4,9 @@
         <Key ID="STR_ARC_Signal_Direct">
             <English>Direct</English>
         </Key>
+        <Key ID="STR_ARC_Signal_EscDisconnect">
+            <English>ESC TO DISCONNECT</English>
+        </Key>
         <Key ID="STR_ARC_Signal_LostLink_Continue">
             <English>Continue</English>
         </Key>
