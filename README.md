@@ -101,6 +101,7 @@ Jammers and relays only work while the object is in the world: destroying, delet
 | `arc_swarm` | UAV | `1` to put the UAV in the swarm, `0` to keep it out, by default kamikaze UAVs are in it |
 | `arc_attackRelease` | UAV | Code run to release a dropped payload, `_this` is the UAV, instead of firing a weapon |
 | `arc_attackAmmo` | UAV | Ammo spawned when a kamikaze UAV hits, for UAVs that don't explode when destroyed |
+| `arc_burstHeight` | UAV | Height (m) above the target position a kamikaze UAV detonates at instead of hitting it, default 0 (impact) |
 | `arc_dropHeight` | UAV | Height (m) a helicopter UAV hovers at above the target to drop, default 25 |
 | `arc_antennaLoss` | Vehicle | Loss (dB) for an operator inside, 0 or negative for vehicles with an external antenna |
 

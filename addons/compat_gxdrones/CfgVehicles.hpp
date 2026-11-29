@@ -19,9 +19,10 @@ class CfgVehicles {
         // Single use, sent at targets one at a time from the swarm menu
         AVAR(swarm) = 1;
     };
-    // The HE payload goes off when the drone is destroyed
+    // The HE payload goes off when the drone is destroyed, as an air burst 1.5m above the target
     class GX_DRONE40_UAV_HE_BASE: GX_DRONE40_UAV_BASE {
         AVAR(attack) = "kamikaze";
+        AVAR(burstHeight) = 1.5;
     };
     // Smoke is dropped from above
     class GX_DRONE40_UAV_SMOKE_BASE: GX_DRONE40_UAV_BASE {
