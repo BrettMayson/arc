@@ -103,7 +103,7 @@ private _status = if (_lost) then {
 } else { "" };
 [_signal, _liveSnr, _lost, _status] call FUNC(effects);
 
-if (!_lost && {_autoAdjust} && {GVAR(nextSignalAdjust) < time}) then {
+if (!_lost && _autoAdjust && {GVAR(nextSignalAdjust) < time}) then {
     GVAR(nextSignalAdjust) = time + AUTO_ADJUST_INTERVAL;
     [_uav, _info get "routes"] call FUNC(adjust);
 };

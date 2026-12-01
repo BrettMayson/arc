@@ -59,12 +59,12 @@ switch (_command) do {
     };
     case "key": {
         private _pages = call _fnc_pages;
-        if (_arg == 9 && {_pages > 1}) exitWith {
+        if (_arg == 9 && _pages > 1) exitWith {
             GVAR(menuTargetPage) = (GVAR(menuTargetPage) + 1) % _pages;
             call _fnc_draw;
         };
         private _index = GVAR(menuTargetPage) * GVAR(menuTargetPerPage) + (_arg - 1);
-        if (_arg < 1 || {_arg > GVAR(menuTargetPerPage)} || {_index >= count GVAR(currentTargets)}) exitWith {};
+        if (_arg < 1 || _arg > GVAR(menuTargetPerPage) || {_index >= count GVAR(currentTargets)}) exitWith {};
         private _target = GVAR(currentTargets) select _index;
         GVAR(menuTargetOpen) = false;
         ["open", ["targets", _target]] call FUNC(menu_target);

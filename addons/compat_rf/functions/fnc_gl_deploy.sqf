@@ -65,7 +65,7 @@ private _sideUAV = getArray (configOf _projectile >> "lxrf_droneVehicle");
 
     if (!alive _projectile) exitWith {};
 
-    private _pPos = getPosASL _projectile;
+    _pPos = getPosASL _projectile;
     private _pDir = vectorDir _projectile;
     private _pUp = vectorUp _projectile;
     private _pVel = velocity _projectile;

@@ -37,7 +37,7 @@ private _fnc_edge = {
         (_profile select _i) params ["_d", "_h"];
         private _d1 = _d - _dA;
         private _d2 = _dB - _d;
-        if (_d1 > 0 && {_d2 > 0}) then {
+        if (_d1 > 0 && _d2 > 0) then {
             private _clearance = _h - (_hA + (_hB - _hA) * _d1 / (_dB - _dA));
             private _g = _clearance * sqrt (1 / _d1 + 1 / _d2);
             if (_g > (_best select 0)) then {

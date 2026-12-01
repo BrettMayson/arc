@@ -22,7 +22,7 @@ private _bestCount = -1;
     private _container = _x;
     {
         _x params ["_class", "_count"];
-        if (_class == QAVAR(battery) && {_count < 100} && {_count > _bestCount}) then {
+        if (_class == QAVAR(battery) && _count < 100 && _count > _bestCount) then {
             _best = _container;
             _bestCount = _count;
         };

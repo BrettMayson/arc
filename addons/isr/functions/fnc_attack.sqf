@@ -119,7 +119,7 @@ switch (_type) do {
                 _distance < (_state get "radius")
                 || {_diving && {time - (_state get "since") > DIVE_BLEND} && {vectorMagnitude velocity _uav < 2}}
                 // Air burst: down at the burst height above the target's position
-                || {_diving && {_burst > 0} && {(_pos select 2) <= (_aim select 2)} && {_pos distance2D _aim < 5}}
+                || {_diving && _burst > 0 && {(_pos select 2) <= (_aim select 2)} && {_pos distance2D _aim < 5}}
             ) exitWith {
                 [_handle] call CBA_fnc_removePerFrameHandler;
                 _uav setVariable [QGVAR(attack), nil, true];

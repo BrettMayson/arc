@@ -21,7 +21,6 @@ if (!_initialized) then {
         params ["_uav","_weapon","_muzzle","","","_magazine","_projectile"];
         private _holdingWeapon = _uav getVariable ["lxws_holdingWeapon",[]];
         if (_holdingWeapon#0 == _weapon) then {
-            private _isGunnerCam = (cameraOn == _uav and cameraView == "GUNNER");
             private _magazines = magazinesAmmo _uav;
             private _ammoCount = call {
                 private _return = (_magazines findIf {_x#0 == _magazine});

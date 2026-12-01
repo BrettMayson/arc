@@ -48,7 +48,7 @@ private _floorLinear = 10 ^ (GVAR(noiseFloor) / 10);
         if (_txPos distance _rxPos > INTERFERENCE_RANGE) then { continue };
         private _path = [_txPos, _rxPos, [_source, vehicle _receiver], false] call FUNC(path);
         {
-            if (_x >= _fMin && {_x <= _fMax}) then {
+            if (_x >= _fMin && _x <= _fMax) then {
                 private _received = 10 * log _mW - ANTENNA_LOSS - ([_x, _path] call FUNC(pathLoss));
                 _interference set [_forEachIndex, (_interference select _forEachIndex) + 10 ^ (_received / 10)];
             };

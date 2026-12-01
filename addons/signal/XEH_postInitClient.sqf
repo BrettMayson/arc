@@ -51,7 +51,7 @@ GVAR(ppColor) = ["ColorCorrections", 1601] call _fnc_create;
 [{!isNull findDisplay 46}, {
     (findDisplay 46) displayAddEventHandler ["KeyDown", {
         params ["", "_key", "_shift", "_ctrl", "_alt"];
-        if (_key != DIK_ESCAPE || {_shift || _ctrl || _alt} || {GVAR(lostSince) < 0} || {isNull GVAR(uav)}) exitWith { false };
+        if (_key != DIK_ESCAPE || {_shift || _ctrl || _alt} || GVAR(lostSince) < 0 || {isNull GVAR(uav)}) exitWith { false };
         GVAR(lostSince) = -1;
         [GVAR(uav)] call FUNC(linkLost);
         true

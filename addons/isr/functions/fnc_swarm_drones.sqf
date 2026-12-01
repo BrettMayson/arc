@@ -12,7 +12,7 @@ params [["_which", "all"]];
 private _current = getConnectedUAV ace_player;
 private _drones = allUnitsUAV select {
     alive _x
-    && {_x isNotEqualTo _current}
+    && _x isNotEqualTo _current
     && {(_x getVariable [QGVAR(owner), objNull]) isEqualTo ace_player}
     && {!(_x isKindOf "StaticWeapon")}
 };
