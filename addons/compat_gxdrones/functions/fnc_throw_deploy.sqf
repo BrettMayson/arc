@@ -1,4 +1,4 @@
-params ["_unit", "_drone"];
+params ["_unit", "_uav"];
 
-_drone setVectorDirAndUp [vectorDir _unit, [0, 0, 1]];
-_drone setVelocityModelSpace [0, 50, 0];
+_uav setVectorDirAndUp [vectorDir _unit, [0, 0, 1]];
+_uav setVelocityModelSpace [0, 50, 0];

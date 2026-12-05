@@ -14,7 +14,7 @@ class CfgMagazines {
         AVAR(drone)[] = {"GX_B_RQ11B_UAV", "GX_O_RQ11B_UAV", "GX_I_RQ11B_UAV", ""};
         AVAR(deployType) = "mini";
         // Fixed wing, needs a launch impulse
-        arc_deployed = "call GX_fnc_arc_deployed";
+        AVAR(deployed) = QUOTE(call FUNC(throw_deploy));
     };
     class GX_DEPLOYABLE_MAGAZINE_HONEYBADGER_UGV_AT_GREEN: GX_DEPLOYABLE_MAGAZINE {
         AVAR(drone)[] = {"GX_B_HONEYBADGER_UGV_AT_GREEN", "GX_O_HONEYBADGER_UGV_AT_GREEN", "GX_I_HONEYBADGER_UGV_AT_GREEN", ""};
