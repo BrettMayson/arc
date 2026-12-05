@@ -32,6 +32,16 @@ class CfgVehicles {
         AVAR(noBattery) = 1;
         AVAR(isr) = QEFUNC(isr,vanilla);
     };
+    // The Needle UAV is a small, single-use drone with a kamikaze attack
+    class GX_NEEDLE_UAV_BASE: Helicopter_Base_F {
+        AVAR(mode) = "LOS";
+        AVAR(power)[] = { 100, 200, 300 };
+        AVAR(defaultPower) = 100;
+        AVAR(freq)[] = { 2400, 5800 };
+        AVAR(defaultFreq) = 2400;
+        AVAR(swarm) = 1;
+        AVAR(attack) = "kamikaze";
+    };
 
     class Car_F;
     class GX_HONEYBADGER_UGV_BASE: Car_F {
