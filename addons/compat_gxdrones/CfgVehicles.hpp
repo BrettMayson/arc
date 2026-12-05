@@ -75,7 +75,7 @@ class CfgVehicles {
 
     class Tank_F;
     class GX_THEMIS_UGV_BASE: Tank_F {
-        AVAR(mode) = "LOS";
+        AVAR(mode) = "SAT"; // Technically has BLOS capability but primarily SAT
         AVAR(power)[] = { 5000, 10000, 15000, 20000, 30000, 40000, 50000 };
         AVAR(defaultPower) = 5000;
         AVAR(freq)[] = { 433, 915, 1200, 2400 };
