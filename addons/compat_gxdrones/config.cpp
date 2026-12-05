@@ -8,10 +8,12 @@ class CfgPatches {
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
             "arc_core",
+            "arc_isr",
             "gx_drones_uav_blackhornet",
             "gx_drones_uav_drone40",
             "gx_drones_uav_hunter",
             "gx_drones_uav_mq8b",
+            "gx_drones_uav_needle",
             "gx_drones_uav_rq11b",
             "gx_drones_ugv_honeybadger",
             "gx_drones_ugv_themis",
@@ -26,3 +28,4 @@ class CfgPatches {
 #include "CfgEventHandlers.hpp"
 #include "CfgMagazines.hpp"
 #include "CfgVehicles.hpp"
+#include "RscInGameUI.hpp"
